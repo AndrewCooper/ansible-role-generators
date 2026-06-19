@@ -1,0 +1,8 @@
+# SPDX-License-Identifier: Apache-2.0
+---
+# main tasks file for docker_compose role_generator
+
+- name: Capture current working directory
+  when: gen_dest_dir is not defined
+  ansible.builtin.set_fact:
+    gen_dest_dir: "{{ lookup('ansible.builtin.env', 'PWD') }}"

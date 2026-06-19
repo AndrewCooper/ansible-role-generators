@@ -63,8 +63,11 @@ This means files in `roles/docker_compose/templates/role/` are double-templated:
 | `gen_role_dir_prefix` | Prefix for generated role dir (e.g., `docker_`) |
 | `gen_meta_*` | Author, namespace, company, license metadata |
 | `gen_playbook_enable` | Whether to generate a playbook for the role |
+| `gen_playbook_overwrite_enable` | Whether to overwrite an existing generated playbook |
 | `gen_group_vars_enable` | Whether to generate group_vars entries |
+| `gen_group_vars_overwrite_enable` | Whether to overwrite existing generated group_vars entries |
 | `gen_vaulted_vars_enable` | Whether to generate `.vault.yml` stubs |
+| `gen_vaulted_vars_overwrite_enable` | Whether to overwrite existing `.vault.yml` stubs (default `false`) |
 | `gen_ssh_keypair_enable` | Whether to generate an Ed25519 keypair |
 
 ### Variable Naming in Generated Roles
@@ -73,4 +76,4 @@ Generated role variables follow the pattern `{{ gen_role_name }}_{{ service_name
 
 ### SPDX License Headers
 
-Generator files use `Apache-2.0`. Generated role files use `MIT-0`.
+Generator files use `Apache-2.0`. Generated role files use `<<gen_meta_license>>`.
