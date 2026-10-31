@@ -14,3 +14,22 @@
   vars:
     dest_path: "{{ gen_role_dir_path }}"
     skeleton_path: "skeletons/_role_base"
+
+- name: Deploy role service skeleton template
+  ansible.builtin.include_tasks:
+    file: render_skeleton.yml
+  loop: "{{ gen_role_services }}"
+  loop_control:
+    loop_var: service_item
+    label: "{{ service_item }}"
+  vars:
+    dest_path: "{{ gen_role_dir_path }}"
+    skeleton_path: "skeletons/_role_service"
+    rename_regex: '__service__'
+    rename_replacement: '{{ service_item }}'
+
+# Separate artifacts
+- name: Deploy SSH key pair
+  when: gen_ssh_keypair_enable | bool
+  ansible.builtin.include_tasks:
+    file: ssh_keypair.yml
