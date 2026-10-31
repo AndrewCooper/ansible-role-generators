@@ -33,3 +33,14 @@
   when: gen_ssh_keypair_enable | bool
   ansible.builtin.include_tasks:
     file: ssh_keypair.yml
+
+- name: Deploy overlay skeletons
+  ansible.builtin.include_tasks:
+    file: render_skeleton.yml
+  vars:
+    dest_path: "{{ gen_role_dir_path }}"
+    skeleton_path: "overlays/{{ overlay_item }}/templates"
+  loop: "{{ gen_role_overlays }}"
+  loop_control:
+    loop_var: overlay_item
+    label: "{{ overlay_item }}"
