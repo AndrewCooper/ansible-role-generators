@@ -74,3 +74,14 @@
   loop_control:
     label: "{{ group_item }}"
     loop_var: group_item
+
+- name: Deploy playbook from skeleton template
+  when: gen_playbook_enable | bool
+  ansible.builtin.include_tasks:
+    file: render_skeleton.yml
+  vars:
+    dest_path: "{{ gen_rootdir_playbooks }}"
+    skeleton_path: "skeletons/playbook"
+    rename_regex: '__playbook__.yml'
+    rename_replacement: '{{ gen_playbook_name }}'
+    render_force: "{{ gen_playbook_overwrite_enable | bool }}"
