@@ -44,3 +44,33 @@
   loop_control:
     loop_var: overlay_item
     label: "{{ overlay_item }}"
+
+- name: Deploy group_vars from skeleton template
+  when: gen_group_vars_enable | bool
+  ansible.builtin.include_tasks:
+    file: render_skeleton.yml
+  vars:
+    dest_path: "{{ gen_rootdir_group_vars }}/{{ group_item }}/"
+    skeleton_path: "skeletons/group_vars"
+    rename_regex: '__role__'
+    rename_replacement: '{{ gen_group_vars_name }}'
+    render_force: "{{ gen_group_vars_overwrite_enable | bool }}"
+  loop: "{{ gen_group_vars_groups }}"
+  loop_control:
+    label: "{{ group_item }}"
+    loop_var: group_item
+
+- name: Deploy vaulted group_vars from skeleton template
+  when: gen_vaulted_vars_enable | bool
+  ansible.builtin.include_tasks:
+    file: render_skeleton.yml
+  vars:
+    dest_path: "{{ gen_rootdir_group_vars }}/{{ group_item }}/"
+    skeleton_path: "skeletons/group_vars_vaulted"
+    rename_regex: '__role__'
+    rename_replacement: '{{ gen_vaulted_vars_name }}'
+    render_force: "{{ gen_vaulted_vars_overwrite_enable | bool }}"
+  loop: "{{ gen_vaulted_vars_groups }}"
+  loop_control:
+    label: "{{ group_item }}"
+    loop_var: group_item
