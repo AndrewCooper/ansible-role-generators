@@ -37,11 +37,8 @@
 # <<gen_role_name>> networks
 ########################################
 <<gen_role_var>>_networks:
-  default:
+  backend:
     driver: bridge
-<% for overlay in gen_role_overlays %>
-<% include 'overlays/' + overlay + '/fragments/defaults_networks.yml.j2' ignore missing %>
-<% endfor %>
 
 
 ########################################
