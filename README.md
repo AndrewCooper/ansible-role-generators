@@ -1,4 +1,4 @@
-# andrewcooper.ansible-role-generators
+# andrewcooper.role_generators
 
 A standalone Ansible-based scaffolding tool for generating opinionated Ansible roles.
 

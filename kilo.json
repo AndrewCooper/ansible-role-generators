@@ -1,0 +1,10 @@
+{
+  "$schema": "https://app.kilo.ai/config.json",
+  "mcp": {
+    "devenv": {
+      "type": "local",
+      "command": ["devenv", "mcp"],
+      "enabled": true
+    }
+  }
+}

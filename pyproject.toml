@@ -1,0 +1,31 @@
+[project]
+name = "ansible-homelab"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "wheel",
+    "ansible",
+    "ansible-core==2.18.3",
+    "ansible-lint",
+    "docker",
+    "jmespath",
+    "molecule",
+    "passlib",
+    "pre-commit",
+    "proxmoxer",
+    "psycopg2-binary",
+]
+
+[dependency-groups]
+dev = [
+    "pre-commit==4.6.2",
+]
+
+[tool.ruff]
+target-version = "py314"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP"]
