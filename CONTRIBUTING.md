@@ -36,4 +36,4 @@ Overlays are applied after the base skeleton and service-each templates, so they
 
 ## Commit Style
 
-Follow the existing commit messages: `<scope>: <imperative short description>`. Scope is typically the generator name or a component (`docker_compose`, `molecule`, `filter_plugins`). Omit scope for repo-wide changes.
+Follow the existing commit messages: `<scope>: <imperative short description>`. Scope is typically the generator name or a component (`docker_compose`, `molecule`, `plugins`). Omit scope for repo-wide changes.

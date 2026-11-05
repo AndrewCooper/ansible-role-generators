@@ -19,7 +19,7 @@ ansible:
     ANSIBLE_CALLBACK_RESULT_FORMAT: yaml
     ANSIBLE_CALLBACK_FORMAT_PRETTY: true
     ANSIBLE_ROLES_PATH: "../../.."
-    ANSIBLE_FILTER_PLUGINS: "../../../../filter_plugins"
+    ANSIBLE_FILTER_PLUGINS: "../../../../plugins/filter"
   playbooks:
     converge: converge.yml
     verify: verify.yml

@@ -4,7 +4,7 @@ This file provides guidance to agents when working with code in this repository.
 
 ## What This Is
 
-A standalone Ansible-based scaffolding tool — not an Ansible collection. Running the executable playbooks generates new Ansible roles with an opinionated structure for Docker Compose deployments. The roles in this repo *are* the generators; they do not deploy anything themselves.
+The `andrewcooper.role_generators` Ansible collection provides scaffolding roles. Running the executable playbooks generates new Ansible roles with an opinionated structure for Docker Compose deployments. The roles in this repo *are* the generators; they do not deploy anything themselves.
 
 ## Linting
 
@@ -72,7 +72,7 @@ This means files in `roles/docker_compose/templates/role/` are double-templated:
 
 ### Variable Naming in Generated Roles
 
-Generated role variables follow the pattern `{{ gen_role_name }}_{{ service_name }}_{{ key }}`. The `to_varname` filter (in `filter_plugins/to_varname.py`) normalizes any string to a valid Ansible variable name (lowercase, non-alphanumeric sequences replaced with `_`).
+Generated role variables follow the pattern `{{ gen_role_name }}_{{ service_name }}_{{ key }}`. The `to_varname` filter (in `plugins/filter/to_varname.py`) normalizes any string to a valid Ansible variable name (lowercase, non-alphanumeric sequences replaced with `_`).
 
 ### SPDX License Headers
 

@@ -1,0 +1,50 @@
+# SPDX-License-Identifier: Apache-2.0
+---
+namespace: andrewcooper
+name: role_generators
+version: 1.0.0
+description: A standalone Ansible-based scaffolding tool for generating opinionated Ansible roles.
+
+authors:
+  - Andrew Cooper <me@andrewcooper.me>
+
+license:
+  - Apache-2.0
+
+tags:
+  - generator
+  - skeleton
+  - ansible
+  - tools
+
+readme: README.md
+
+homepage: https://github.com/andrewcooper/ansible-role-generators
+repository: https://github.com/andrewcooper/ansible-role-generators
+issues: https://github.com/andrewcooper/ansible-role-generators/issues
+
+dependencies:
+  community.general: ">=10.0.0"
+
+build_ignore:
+  - .ansible
+  - .claude
+  - .direnv
+  - .git
+  - .github
+  - .nix-ansible
+  - .nix-venv
+  - .vscode
+  - roles/docker_compose/molecule
+  - .ansible-lint-ignore
+  - .ansible-lint.yml
+  - .envrc
+  - .gitignore
+  - .pre-commit-config.yaml
+  - ansible.cfg
+  - ansible.log
+  - CLAUDE.md
+  - CONTRIBUTING.md
+  - flake.lock
+  - flake.nix
+  - requirements.txt
