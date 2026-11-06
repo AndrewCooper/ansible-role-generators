@@ -1,5 +1,5 @@
 #jinja2:variable_start_string:'<<', variable_end_string:'>>', block_start_string:'<%', block_end_string:'%>'
-<%- set service_varname = service_item | to_varname -%>
+<%- set service_varname = service_item | andrewcooper.role_generators.to_varname -%>
 # SPDX-License-Identifier: <<gen_meta_license>>
 ---
 # <<service_item>> service defaults file for <<gen_role_name>>

@@ -74,7 +74,7 @@
 ########################################
 <<gen_role_var>>_volumes:
 <% for service in gen_role_services %>
-  <<service|to_varname>>_data:
+  <<service|andrewcooper.role_generators.to_varname>>_data:
     driver: local
 <% endfor %>
 <% for overlay in gen_role_overlays %>

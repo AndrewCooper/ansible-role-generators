@@ -13,15 +13,15 @@
         file: "{{ playbook_dir }}/artifacts/converge_vars.yml"
 <% for service in gen_role_services %>
 
-    - name: Gather <<gen_role_name>> <<service|to_varname>> container info
+    - name: Gather <<gen_role_name>> <<service|andrewcooper.role_generators.to_varname>> container info
       community.docker.docker_container_info:
-        name: "{{ <<gen_role_var>>_<<service|to_varname>>_container_name }}"
-      register: _<<service|to_varname>>_container_info
+        name: "{{ <<gen_role_var>>_<<service|andrewcooper.role_generators.to_varname>>_container_name }}"
+      register: _<<service|andrewcooper.role_generators.to_varname>>_container_info
 
-    - name: Assert <<gen_role_name>> <<service|to_varname>> container is running
+    - name: Assert <<gen_role_name>> <<service|andrewcooper.role_generators.to_varname>> container is running
       ansible.builtin.assert:
         that:
-          - _<<service|to_varname>>_container_info is defined
-          - _<<service|to_varname>>_container_info.exists | default(false) | bool
-          - _<<service|to_varname>>_container_info.container.State.Running | default(false) | bool
+          - _<<service|andrewcooper.role_generators.to_varname>>_container_info is defined
+          - _<<service|andrewcooper.role_generators.to_varname>>_container_info.exists | default(false) | bool
+          - _<<service|andrewcooper.role_generators.to_varname>>_container_info.container.State.Running | default(false) | bool
 <% endfor %>

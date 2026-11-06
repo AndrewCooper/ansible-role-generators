@@ -6,5 +6,5 @@ deploy_result:
   {{ _<<gen_role_var>>_deploy_result | to_nice_yaml(indent=2) | indent(2, False) }}
 <% for service in gen_role_services %>
 
-<<gen_role_var>>_<<service|to_varname>>_container_name: "{{ <<gen_role_var>>_<<service|to_varname>>_container_name }}"
+<<gen_role_var>>_<<service|andrewcooper.role_generators.to_varname>>_container_name: "{{ <<gen_role_var>>_<<service|andrewcooper.role_generators.to_varname>>_container_name }}"
 <% endfor %>

@@ -4,7 +4,7 @@
 
 - name: Ensure role name is valid
   ansible.builtin.set_fact:
-    gen_role_name: "{{ gen_role_name | to_varname }}"
+    gen_role_name: "{{ gen_role_name | andrewcooper.role_generators.to_varname }}"
 
 - name: Validate overlay list
   ansible.builtin.assert:

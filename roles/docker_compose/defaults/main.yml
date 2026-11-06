@@ -14,13 +14,13 @@ gen_role_dir_prefix: "{{ gen_role_prefix }}" # e.g. "docker_"
 gen_role_dir_suffix: "{{ gen_role_suffix }}"
 gen_role_dir_name: "{{ gen_role_dir_prefix }}{{ gen_role_var }}{{ gen_role_dir_suffix }}"
 gen_role_dir_path: "{{ gen_rootdir_roles }}/{{ gen_role_dir_name }}"
-gen_role_var: "{{ gen_role_name | to_varname }}"
+gen_role_var: "{{ gen_role_name | andrewcooper.role_generators.to_varname }}"
 
 gen_role_tld: "example.com"
 
 gen_role_services: [app]
 
-gen_role_overlays:
+gen_role_overlays: []
 
 gen_meta_namespace: "my_namespace"
 gen_meta_author: "Firstname Lastname"

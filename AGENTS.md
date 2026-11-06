@@ -56,7 +56,7 @@ This means files in `roles/docker_compose/templates/role/` are double-templated:
 
 | Variable | Purpose |
 |---|---|
-| `gen_role_name` | Prompted input; sanitized with `to_varname` filter |
+| `gen_role_name` | Prompted input; sanitized with the `andrewcooper.role_generators.to_varname` filter |
 | `gen_role_services` | List of service names (e.g., `[app, database]`) |
 | `gen_role_overlays` | Optional feature additions (e.g., `reverse_proxy_traefik`) |
 | `gen_dest_dir` | Root output directory (defaults to `$PWD`) |
@@ -72,7 +72,7 @@ This means files in `roles/docker_compose/templates/role/` are double-templated:
 
 ### Variable Naming in Generated Roles
 
-Generated role variables follow the pattern `{{ gen_role_name }}_{{ service_name }}_{{ key }}`. The `to_varname` filter (in `plugins/filter/to_varname.py`) normalizes any string to a valid Ansible variable name (lowercase, non-alphanumeric sequences replaced with `_`).
+Generated role variables follow the pattern `{{ gen_role_name }}_{{ service_name }}_{{ key }}`. The `andrewcooper.role_generators.to_varname` filter (in `plugins/filter/to_varname.py`) normalizes any string to a valid Ansible variable name (lowercase, non-alphanumeric sequences replaced with `_`).
 
 ### SPDX License Headers
 
